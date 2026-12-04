@@ -1,0 +1,9 @@
+# Appended to /root/.bashrc: ROS environment for every interactive shell
+
+# Source ROS, then the workspace overlay if it has been built
+source /opt/ros/humble/setup.bash
+cd /root/ros_workspace
+[ -f install/setup.bash ] && source install/setup.bash
+
+# cb: build the workspace and source the result in the current shell
+cb() { (cd /root/ros_workspace && colcon build --symlink-install "$@") && source /root/ros_workspace/install/setup.bash; }
